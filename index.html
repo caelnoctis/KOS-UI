@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Kos Universitas Indonesia</title>
+  <meta name="description" content="Game pixel juragan kos di Kukusan, Depok — gang belakang kampus UI, tetangga kampus UFO Gunadarma. Offline, tanpa iklan, tanpa top-up.">
+  <meta name="theme-color" content="#5c3317">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'><rect x='4' y='0' width='2' height='1' fill='%233b2316'/><rect x='2' y='1' width='6' height='3' fill='%23b84a30'/><rect x='1' y='4' width='8' height='5' fill='%23f2d6a6'/><rect x='4' y='6' width='2' height='3' fill='%237a4320'/><rect x='2' y='5' width='1' height='1' fill='%2386c8ee'/><rect x='7' y='5' width='1' height='1' fill='%2386c8ee'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="world" aria-label="Kos dan lingkungan sekitarnya"></canvas>
+
+      <!-- kiri atas: papan nama -->
+      <button id="hud-tl" class="wood plaque" data-open="menu" title="Menu">
+        <span class="pl-name" id="hud-kos">Kos</span>
+        <span class="pl-row"><span class="pl-lv" id="hud-level">Lv 1</span><span class="xpbar"><i id="hud-xp"></i></span></span>
+        <span class="pl-rep"><span id="hud-rep"></span><b id="hud-rep100" class="rep100" data-open="rep"></b></span>
+        <span id="hud-sandbox" class="chip chip-sandbox" hidden>SANDBOX</span>
+      </button>
+
+      <!-- kanan atas: jam ala Stardew -->
+      <div id="hud-tr">
+        <button class="wood clockbox" data-open="calendar" title="Kalender">
+          <span class="cb-date" id="hud-date">—</span>
+          <span class="cb-weather" id="hud-weather"></span>
+          <span class="cb-time" id="hud-clock">06:00</span>
+        </button>
+        <div class="wood goldbox"><span class="coin-ico"></span><b id="hud-money">Rp0</b></div>
+        <div class="speed wood" id="speed">
+          <button data-speed="0" title="Jeda (Spasi)" aria-label="Jeda"><span class="sp sp-pause"></span></button>
+          <button data-speed="1" title="Normal (1)" aria-label="Normal"><span class="sp sp-play"></span></button>
+          <button data-speed="2" title="Cepat (2)" aria-label="Cepat"><span class="sp sp-ff"></span></button>
+          <button data-speed="3" title="Sangat cepat (3)" aria-label="Sangat cepat"><span class="sp sp-ff"></span><span class="sp sp-play"></span></button>
+          <button data-speed="4" title="Kilat (4)" aria-label="Kilat"><span class="sp sp-bolt"></span></button>
+        </div>
+        <div class="season-tag" id="hud-season"></div>
+        <div class="season-tag viral-tag" id="hud-viral" hidden></div>
+        <button class="net-tag" id="hud-net" data-open="finance"></button>
+        <button class="net-tag" id="hud-assets2" data-open="finance"></button>
+        <button class="wood bell" data-open="notif" title="Notifikasi"><span class="ti" data-i="info"></span><i class="badge warn" id="b-notif"></i></button>
+      </div>
+      <div id="banner" class="banner" hidden></div>
+      <div hidden>
+      </div>
+
+      <div id="bld-tabs"></div>
+      <div id="jobs-strip"></div>
+      <div id="zoom" class="wood">
+        <button data-act="zoom" data-v="1" aria-label="Perbesar">+</button>
+        <button data-act="zoom" data-v="-1" aria-label="Perkecil">−</button>
+        <button data-act="recenter" aria-label="Ke tengah">◎</button>
+      </div>
+      <button id="feed" data-open="log" title="Riwayat"></button>
+    </main>
+
+    <!-- toolbar bawah -->
+    <nav id="dock" class="wood toolbar">
+      <button data-open="applicants"><span class="ti" data-i="people"></span><span>Calon</span><i class="badge" id="b-app"></i></button>
+      <button data-open="tenants"><span class="ti" data-i="heart"></span><span>Penghuni</span><i class="badge warn" id="b-ten"></i></button>
+      <button data-open="chat"><span class="ti" data-i="chat"></span><span>Grup WA</span><i class="badge" id="b-chat"></i></button>
+      <button data-open="shop"><span class="ti" data-i="bag"></span><span>Warung</span></button>
+      <button data-open="build"><span class="ti" data-i="hammer"></span><span>Bangun</span></button>
+      <button data-open="staff"><span class="ti" data-i="broom"></span><span>Staf</span></button>
+      <button data-open="finance"><span class="ti" data-i="chart"></span><span>Uang</span></button>
+      <button data-open="map"><span class="ti" data-i="map"></span><span>Peta</span></button>
+      <button data-open="rank"><span class="ti" data-i="star"></span><span>Peringkat</span></button>
+      <button data-open="assets"><span class="ti" data-i="house"></span><span>Aset</span></button>
+      <button data-open="missions"><span class="ti" data-i="scroll"></span><span>Misi</span><i class="badge" id="b-mis"></i></button>
+      <button data-open="menu"><span class="ti" data-i="menu"></span><span>Menu</span></button>
+    </nav>
+
+    <aside id="panel" class="wood window" aria-hidden="true">
+      <header><h2 id="panel-title">Panel</h2><button class="x-btn" data-close title="Tutup (Esc)" aria-label="Tutup"></button></header>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+
+    <div id="modal-root"></div>
+    <div id="toasts"></div>
+    <div id="floats"></div>
+
+    <section id="start" hidden>
+      <div class="start-card wood window">
+        <canvas id="start-art" width="84" height="22" aria-hidden="true"></canvas>
+        <h1>Kos<br><span>Universitas Indonesia</span></h1>
+        <p class="tagline">Juragan kos di gang belakang kampus UI</p>
+        <p class="lead">Mulai dari 6 kamar di Kukusan. Renovasi gudang, akrab dengan penghuni, beli tanah dari Kober sampai Kelapa Dua dekat kampus UFO Gunadarma, dan bangun kos sampai 8 lantai.</p>
+        <div id="start-continue"></div>
+        <form id="start-form">
+          <label>Nama kos<input name="kos" maxlength="20" value="Kos Melati" autocomplete="off"></label>
+          <label>Nama kamu<input name="owner" maxlength="16" value="Juragan" autocomplete="off"></label>
+          <button class="btn btn-go btn-lg" type="submit">Mulai game baru</button>
+        </form>
+        <p class="fine">Offline · tersimpan otomatis · tanpa iklan & top-up</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/systems.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/panels.js"></script>
+  <script>
+    // ikon toolbar & ikon tombol tutup diisi dari mesin pixel (dipanggil ulang saat zoom browser berubah)
+    window.paintStaticIcons = () => {
+      document.querySelectorAll('.ti').forEach(e => { e.innerHTML = Pixel.icon(e.dataset.i, 22); });
+      document.querySelectorAll('.x-btn[data-close]').forEach(e => { e.innerHTML = Pixel.icon('cross', 12); });
+      document.querySelectorAll('.coin-ico').forEach(e => { e.innerHTML = Pixel.icon('coin', 18); });
+      document.querySelectorAll('.sp-pause').forEach(e => { e.innerHTML = Pixel.icon('pause', 12); });
+      document.querySelectorAll('.sp-play').forEach(e => { e.innerHTML = Pixel.icon('play', 12); });
+      document.querySelectorAll('.sp-ff').forEach(e => { e.innerHTML = Pixel.icon('ffwd', 12); });
+      document.querySelectorAll('.sp-bolt').forEach(e => { e.innerHTML = Pixel.icon('bolt', 14); });
+    };
+    paintStaticIcons();
+  </script>
+</body>
+</html>

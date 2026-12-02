@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "kos-ui",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8767", "--directory", "E:\\Games\\KOSAN SIMULATOR"],
+      "port": 8767,
+      "autoPort": false
+    }
+  ]
+}
